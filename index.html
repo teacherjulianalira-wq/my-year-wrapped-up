@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Year Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the card now fills the whole screen for presenting. Story dots on top, text on the left, big visual on the right. Dark grainy cards with a holographic swirl and salmon type, purple cards with silver circles. */
+:root{
+  --u:min(.36vw,.64vh);
+  --bg:#0f0e10; --char:#1c1b1d; --salmon:#ff9b87; --purple:#4b3bd6; --lav:#aaa0ff; --ink:#141214; --white:#f6f3f1;
+  --green:#2de0a5; --blue:#3a7bff; --coral:#ff6a4d;
+  --display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--white);font-family:var(--body);font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;overflow:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.card{position:relative;width:calc(100vw - 16px);height:calc(100vh - 50px);border-radius:calc(5*var(--u));overflow:hidden;display:flex;flex-direction:column;padding:calc(5*var(--u)) calc(9*var(--u)) calc(7*var(--u))}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.card>*{position:relative;z-index:1}
+.card.dark{background:var(--char);color:var(--salmon)}
+.card.purple{background:radial-gradient(55% 70% at 72% 55%,var(--purple) 0,rgba(75,59,214,0) 70%),#17141f;color:var(--lav)}
+.holo{position:absolute!important;z-index:0!important;left:-10%;top:-30%;width:120%;height:75%;filter:blur(22px);opacity:.95;background:
+ radial-gradient(40% 55% at 20% 50%,var(--coral),transparent 70%),
+ radial-gradient(30% 40% at 48% 35%,var(--green),transparent 70%),
+ radial-gradient(34% 50% at 78% 50%,var(--blue),transparent 70%),
+ radial-gradient(40% 40% at 55% 85%,#7a2a45,transparent 70%);
+ -webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.segs{display:flex;gap:calc(1.6*var(--u));margin-bottom:calc(5*var(--u))}
+.segs i{flex:1;height:calc(1.1*var(--u));border-radius:9px;background:currentColor;opacity:.25}
+.segs i.on{opacity:1}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u));align-items:center}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0;justify-content:center}
+.col.r{align-items:center}
+.eyebrow{font-weight:700;font-size:calc(5*var(--u));letter-spacing:.02em;margin:0 0 calc(2.5*var(--u));opacity:.9}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.02;margin:0 0 calc(4*var(--u));letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:calc(17*var(--u))}h2{font-size:calc(12*var(--u))}
+p{margin:0 0 calc(3*var(--u));font-size:calc(5.6*var(--u));line-height:1.3}
+.big{font-family:var(--display);font-weight:800;font-size:calc(50*var(--u));line-height:1;letter-spacing:-.03em}
+.btn{font-family:var(--display);font-weight:800;font-size:calc(6.4*var(--u));border:0;border-radius:999px;padding:calc(3*var(--u)) calc(9*var(--u));cursor:pointer;background:var(--salmon);color:var(--ink);align-self:flex-start;margin-top:calc(3*var(--u))}
+.purple .btn{background:var(--lav)}
+.btn.ghost{background:transparent;color:inherit;border:calc(.6*var(--u)) solid currentColor}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:calc(1*var(--u)) solid var(--white);outline-offset:calc(.8*var(--u))}
+.hint{font-size:calc(4.6*var(--u));opacity:.8;margin:calc(3*var(--u)) 0 0}
+.cover{width:calc(104*var(--u));max-width:100%;padding:calc(1.8*var(--u));border-radius:calc(5*var(--u));background:conic-gradient(#e9e6f5,#8c88a3,#f7f5ff,#8c88a3,#e9e6f5);box-shadow:0 calc(3*var(--u)) calc(9*var(--u)) rgba(0,0,0,.45);transform:rotate(1.6deg)}
+.cover img{display:block;width:100%;max-height:calc(100vh - 78*var(--u));object-fit:cover;border-radius:calc(3.4*var(--u))}
+.catpic{width:calc(80*var(--u));aspect-ratio:.86;padding:calc(1.6*var(--u));border-radius:calc(5*var(--u));background:conic-gradient(#e9e6f5,#8c88a3,#f7f5ff,#8c88a3,#e9e6f5);box-shadow:0 calc(3*var(--u)) calc(9*var(--u)) rgba(0,0,0,.45);box-sizing:border-box}
+.catpic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(3.6*var(--u))}
+.cat i.th{width:calc(13*var(--u));height:calc(13*var(--u));padding:0;border:0;overflow:hidden}
+.cat i.th img{width:100%;height:100%;object-fit:cover;display:block}
+.ring{position:relative;border-radius:50%;padding:calc(1.2*var(--u));background:conic-gradient(#e9e6f5,#8c88a3,#f7f5ff,#8c88a3,#e9e6f5)}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#000}
+.timer{position:absolute;right:calc(1*var(--u));top:calc(1*var(--u));background:var(--lav);color:var(--ink);font-family:var(--display);font-weight:800;font-size:calc(10*var(--u));width:calc(20*var(--u));height:calc(20*var(--u));border-radius:50%;display:flex;align-items:center;justify-content:center}
+.say{font-family:var(--display);font-weight:800;font-size:calc(9*var(--u));text-align:center;min-height:calc(11*var(--u));margin-top:calc(4*var(--u));color:var(--white)}
+.stack{display:flex;gap:calc(3*var(--u));flex-wrap:wrap}
+.stack .btn{margin-top:calc(4*var(--u))}
+.slots{display:flex;flex-wrap:wrap;gap:calc(2.4*var(--u));min-height:calc(24*var(--u));padding:calc(4*var(--u));border:calc(.7*var(--u)) dashed currentColor;border-radius:calc(4*var(--u));margin-bottom:calc(6*var(--u));align-content:flex-start;width:100%}
+.tile{font-family:var(--display);font-weight:800;font-size:calc(8.4*var(--u));border:0;border-radius:calc(3*var(--u));padding:calc(2*var(--u)) calc(4.4*var(--u));background:var(--salmon);color:var(--ink);cursor:pointer}
+.tile.placed{background:#ffd1c7}
+.tile.used{visibility:hidden}
+.tile.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pool{display:flex;flex-wrap:wrap;gap:calc(2.4*var(--u));width:100%}
+.ok{font-family:var(--display);font-weight:800;font-size:calc(8*var(--u));margin:calc(3*var(--u)) 0 0}
+.picks{display:grid;grid-template-columns:repeat(3,calc(44*var(--u)));gap:calc(5*var(--u))}
+.pk{position:relative;padding:0;border:calc(.8*var(--u)) solid transparent;border-radius:50%;background:none;cursor:pointer;width:calc(44*var(--u));height:calc(44*var(--u))}
+.pk img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.pk .rk{position:absolute;right:calc(-1*var(--u));top:calc(-1*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--lav);color:var(--ink);font-family:var(--display);font-weight:800;font-size:calc(7.5*var(--u));display:none;align-items:center;justify-content:center}
+.pk[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 calc(1.4*var(--u)) rgba(170,160,255,.3)}
+.pk[aria-pressed=true] .rk{display:flex}
+.chips{display:flex;gap:calc(3*var(--u));flex-wrap:wrap;margin:calc(1*var(--u)) 0 calc(2*var(--u))}
+.chip{font-family:var(--display);font-weight:800;font-size:calc(7*var(--u));border:calc(.7*var(--u)) solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:calc(1.8*var(--u)) calc(7*var(--u));cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lav);color:var(--ink);border-color:var(--lav)}
+.circles{position:relative;width:calc(120*var(--u));height:calc(100*var(--u))}
+.circles .c{position:absolute;border-radius:50%;padding:calc(1*var(--u));background:conic-gradient(#e9e6f5,#8c88a3,#f7f5ff,#8c88a3,#e9e6f5)}
+.circles img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ranks{list-style:none;margin:0 0 calc(3*var(--u));padding:0}
+.ranks li{font-size:calc(8*var(--u));margin-bottom:calc(3.4*var(--u))}
+.ranks b{font-family:var(--display);font-weight:800;color:#c8c1ff}
+.ranks span{opacity:.8;margin-right:calc(3*var(--u))}
+.sq{height:calc(118*var(--u));aspect-ratio:1/1;border-radius:calc(3*var(--u));object-fit:cover;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:calc(6*var(--u));margin-bottom:calc(8*var(--u))}
+.cols h3{font-size:calc(5*var(--u));font-weight:500;margin:0 0 calc(2*var(--u));opacity:.85}
+.cols ol{list-style:none;margin:0;padding:0;font-family:var(--display);font-weight:800;font-size:calc(6.6*var(--u));line-height:1.4}
+.cols ol span{font-family:var(--body);font-weight:500;opacity:.85;margin-right:calc(2*var(--u))}
+.stat{font-family:var(--display);font-weight:800;font-size:calc(13*var(--u));line-height:1.05}
+.endline{margin-top:calc(4*var(--u));font-family:var(--display);font-weight:800;font-size:calc(7*var(--u));letter-spacing:.01em;text-transform:uppercase}
+.tools{display:flex;gap:8px;align-items:center;color:#bdb8c4;font-size:13px}
+.tools button{background:#262428;color:#e7e2ea;border:1px solid #4a4650;border-radius:999px;padding:4px 12px;font-family:var(--body);font-size:13px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.lv{display:flex;gap:calc(3*var(--u));margin:calc(1*var(--u)) 0 calc(3*var(--u))}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:calc(3.6*var(--u));width:100%}
+.cat{display:flex;gap:calc(3*var(--u));align-items:center;text-align:left;font-family:var(--display);font-weight:800;font-size:calc(6.6*var(--u));border:calc(.7*var(--u)) solid currentColor;background:transparent;color:inherit;border-radius:calc(4*var(--u));padding:calc(3.2*var(--u)) calc(4*var(--u));cursor:pointer;line-height:1.1}
+.cat small{display:block;font-family:var(--body);font-weight:500;font-size:calc(3.8*var(--u));opacity:.85;margin-top:calc(.8*var(--u))}
+.cat i{flex:none;width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;border:calc(.7*var(--u)) solid currentColor;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(5.4*var(--u))}
+.cat[aria-pressed=true]{background:var(--lav);color:var(--ink);border-color:var(--lav)}
+.cat[aria-pressed=true] i{background:var(--ink);color:var(--lav);border-color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:calc(3.4*var(--u));width:100%}
+.opt{font-family:var(--display);font-weight:800;font-size:calc(6.4*var(--u));text-align:left;border:calc(.7*var(--u)) solid currentColor;background:transparent;color:inherit;border-radius:calc(4*var(--u));padding:calc(3.4*var(--u)) calc(4*var(--u));cursor:pointer;line-height:1.12}
+.opt[aria-pressed=true]{background:var(--lav);color:var(--ink);border-color:var(--lav)}
+.dark .opt[aria-pressed=true],.dark .chip[aria-pressed=true],.dark .cat[aria-pressed=true]{background:var(--salmon);color:var(--ink);border-color:var(--salmon)}
+.row-l{font-size:calc(5*var(--u));font-weight:700;margin:calc(3*var(--u)) 0 calc(1*var(--u))}
+.sent{font-family:var(--display);font-weight:800;color:var(--white);font-size:calc(9.6*var(--u));line-height:1.1;margin:0 0 calc(4*var(--u));text-wrap:balance}
+.sent2{font-size:calc(7*var(--u));color:var(--white);opacity:.95}
+.catbig{font-family:var(--display);font-weight:800;font-size:calc(30*var(--u));line-height:.95;letter-spacing:-.03em;text-align:center;text-wrap:balance}
+.lvpill{display:inline-block;align-self:flex-start;font-family:var(--display);font-weight:800;font-size:calc(5*var(--u));border:calc(.7*var(--u)) solid currentColor;border-radius:999px;padding:calc(.8*var(--u)) calc(4*var(--u));margin-bottom:calc(3*var(--u))}
+.qdots{display:flex;gap:calc(3*var(--u));margin-top:calc(6*var(--u))}
+.qdots i{font-style:normal;width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;border:calc(.7*var(--u)) solid currentColor;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:calc(5.4*var(--u));opacity:.5}
+.qdots i.on{background:var(--lav);color:var(--ink);border-color:var(--lav);opacity:1}
+.pol{background:#fbf9f7;padding:calc(1.4*var(--u)) calc(1.4*var(--u)) calc(4.4*var(--u));box-shadow:0 calc(1.2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.5);flex:none;box-sizing:border-box;color:var(--ink);text-align:center;font-family:var(--display);font-weight:800}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pol span{display:block;font-size:calc(3.6*var(--u));line-height:1.1;margin-top:calc(1.2*var(--u))}
+.pgrid{display:grid;justify-content:center;align-items:center;gap:calc(4*var(--u))}
+.sumlist li{display:flex;gap:calc(4*var(--u));align-items:center}
+.sumlist li>div{min-width:0}
+.wide{grid-column:1/-1;display:flex;flex-direction:column;gap:calc(4*var(--u));height:100%;min-height:0;justify-content:center}
+.stathead{display:flex;justify-content:space-between;align-items:flex-end;gap:calc(6*var(--u))}
+.stathead h2{margin:0}.stathead .eyebrow{margin-bottom:calc(1*var(--u))}.stathead .btn{margin:0;align-self:flex-end;flex:none}
+.statgrid{display:grid;gap:calc(3.4*var(--u));min-height:0;flex:1;grid-auto-rows:1fr}
+.stat{overflow:hidden;background:rgba(255,255,255,.07);border:calc(.5*var(--u)) solid rgba(170,160,255,.45);border-radius:calc(4*var(--u));padding:calc(2.6*var(--u)) calc(3.6*var(--u));color:var(--white);min-width:0}
+.stat .sn{font-family:var(--display);font-weight:800;line-height:1;color:var(--salmon);letter-spacing:-.03em}
+.stat .su{font-family:var(--display);font-weight:800;font-size:calc(4.2*var(--u));color:var(--lav);margin:calc(.4*var(--u)) 0 calc(1*var(--u))}
+.stat p{margin:0 0 calc(1.4*var(--u));line-height:1.22}
+.stat p.t2{opacity:.85;border-top:calc(.4*var(--u)) dashed rgba(255,255,255,.3);padding-top:calc(1.4*var(--u));margin-top:calc(1.6*var(--u))}
+.stat>*:last-child{margin-bottom:0!important}
+.gen{margin:0;font-size:calc(4.8*var(--u));color:var(--lav);font-weight:700;line-height:1.2}
+.sumlist{list-style:none;margin:0 0 calc(5*var(--u));padding:0;width:100%}
+.sumlist li{margin-bottom:calc(3.6*var(--u));font-size:calc(var(--sz,6.6)*var(--u));line-height:1.2}
+.sumlist li small{display:block;font-size:calc(4.4*var(--u));font-weight:500;opacity:.8;margin-bottom:calc(.2*var(--u))}
+.sumlist li b{font-family:var(--display);font-weight:800}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="card dark" id="card" role="region" aria-live="polite"></div>
+<div class="tools"><span>Teacher mode:</span><button id="tskip" type="button">Go to my year card</button><button id="trest" type="button">Restart</button></div>
+
+<script>
+const CH=[
+ {id:'football',phrase:'played football',img:'img/vocab-football.jpg',alt:'Boys playing football'},
+ {id:'beach',phrase:'went to the beach',img:'img/vocab-beach.jpg',alt:'Beach with colorful umbrellas'},
+ {id:'pizza',phrase:'ate pizza',img:'img/vocab-pizza.jpg',alt:'People eating pizza'},
+ {id:'movie',phrase:'watched a movie',img:'img/vocab-movie.jpg',alt:'Popcorn and a blanket for a movie'},
+ {id:'friend',phrase:'made a new friend',img:'img/vocab-friends.jpg',alt:'Two friends walking'},
+ {id:'party',phrase:'had a party',img:'img/vocab-party.jpg',alt:'Party with disco ball and confetti'}
+];
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const card=$('card');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx=$('fx'),fc=fx.getContext('2d');let parts=[],FW,FH;
+function fsize(){FW=fx.width=innerWidth;FH=fx.height=innerHeight;}addEventListener('resize',fsize);fsize();
+const COLS=['#ff6a4d','#2de0a5','#3a7bff','#ff9b87','#aaa0ff','#ffffff'];
+function burst(x,y,n=46){if(reduce)return;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=1.5+Math.random()*3.4;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*30,c:COLS[Math.floor(Math.random()*COLS.length)]});}}
+(function tick(){fc.clearRect(0,0,FW,FH);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l--;fc.globalAlpha=Math.max(p.l/60,0);fc.fillStyle=p.c;fc.fillRect(p.x,p.y,4,4);}parts=parts.filter(p=>p.l>0);requestAnimationFrame(tick);})();
+function party(){for(let i=0;i<6;i++)setTimeout(()=>burst(FW*(.3+Math.random()*.4),FH*(.15+Math.random()*.4),60),i*260);}
+
+/* ---------- content: 6 categories x 3 levels ---------- */
+const CATS=['mem','school','eng','fam','act','next'];
+const TITLE={mem:'Memories',school:'School',eng:'English',fam:'Family and friends',act:'Sport or dance',next:'Next year'};
+const feelAfter=(feel,why,frame)=>({rows:why?[{l:'How did you feel?',c:feel},why]:[{l:'How did you feel?',c:feel}],frame});
+const LV={
+a1:{name:'A1',
+ prompt:{mem:'Touch your 3 favorite memories. 1 is the best.',school:'What did you do at school?',eng:'What can you do in English?',fam:'What did you do with your family and friends?',act:'What did you do in your sport or dance?',next:'What do you want to do next year?'},
+ c:{
+  mem:{prefix:'This year, I',after:feelAfter(['happy','nervous','tired'],null,'I was {0}.')},
+  school:{prefix:'At school, I',opts:['had a test','did a project','read a book','learned new words','made a new friend','went on a school trip'],after:feelAfter(['happy','nervous','tired'],null,'I was {0}.')},
+  eng:{prefix:'In English, I can',opts:['read a short text','say my day','write five sentences','understand a video','talk about my year','play games'],after:{rows:[{l:'My English is...',c:['ok','good','very good']}],frame:'My English is {0}.'}},
+  fam:{prefix:'With my family and friends, I',opts:['had dinner together','went to the beach','played games','visited my grandma','had a party','watched a movie'],after:feelAfter(['happy','nervous','tired'],null,'I was {0}.')},
+  act:{prefix:'In my sport or dance, I',opts:['played football','played volleyball','danced','swam','trained with my team','won a game'],after:feelAfter(['happy','nervous','tired'],null,'I was {0}.')},
+  next:{prefix:'Next year, I want to',opts:['practice my sport or dance','learn more English','study more','make new friends','start a new school','travel'],after:{rows:[{l:'How do you feel?',c:['excited','nervous','ready']}],frame:'I feel {0}.'}}}},
+a2:{name:'A2',speak:true,
+ prompt:{mem:'Touch your 3 favorite memories. 1 is the best.',school:'What happened at school this year?',eng:'What can you do now in English?',fam:'What did you do with your family and friends?',act:'What happened in your sport or dance?',next:'What would you like to do next year?'},
+ c:{
+  mem:{prefix:'This year, I',after:feelAfter(['proud','nervous','tired','excited'],{l:'Why? It was...',c:['fun','difficult','new','important']},'I felt {0} because it was {1}.')},
+  school:{prefix:'This year at school, I',opts:['improved my grades','finished a big project','had a difficult exam','joined a school club','learned a lot in science','met new teachers'],after:feelAfter(['proud','nervous','tired','excited'],{l:'Why? It was...',c:['fun','difficult','new','important']},'I felt {0} because it was {1}.')},
+  eng:{prefix:'In English, I can now',opts:['read short stories','write an email','understand songs','talk about my day','watch videos in English','ask questions in class'],after:{rows:[{l:'Compared with last year, my English is...',c:['better','much better','a little better']}],frame:'My English is {0} than last year.'}},
+  fam:{prefix:'With my family and friends, I',opts:['went on a trip','celebrated a birthday','cooked dinner together','played games every weekend','made new friends','visited my cousins'],after:feelAfter(['happy','proud','tired','excited'],{l:'Why? It was...',c:['fun','relaxing','special','important']},'I felt {0} because it was {1}.')},
+  act:{prefix:'In my sport or dance, I',opts:['trained three times a week','joined a new team','learned a new skill','took part in a competition','practiced every day','made new friends'],after:feelAfter(['proud','nervous','tired','excited'],{l:'Why? It was...',c:['fun','difficult','new','important']},'I felt {0} because it was {1}.')},
+  next:{prefix:'Next year, I would like to',opts:['get better grades','improve my English','learn a new skill','travel to a new place','spend more time with friends','practice my sport or dance more'],after:feelAfter(['excited','nervous','ready'],{l:'Because it will be...',c:['fun','difficult','new']},'I feel {0} because it will be {1}.')}}},
+b1:{name:'B1',speak:true,
+ prompt:{mem:'Choose the 3 memories that mattered most this year. 1 is the most important.',school:'What stands out from your year at school?',eng:'When do you feel confident in English?',fam:'What stands out about your family and friends this year?',act:'What stands out about your sport, dance or other projects?',next:'What do you hope for next year?'},
+ c:{
+  mem:{prefix:'One of my best memories this year is that I',after:feelAfter(['proud','grateful','nervous','motivated'],{l:'Why? Because...',c:['I learned a lot','I met great people','it was a big challenge','I improved a lot']},'I felt {0} because {1}.')},
+  school:{prefix:'This year at school, I',opts:['improved my grades','led a group project','prepared for important exams','joined a school club','struggled with a difficult subject','built a good relationship with my teachers'],after:feelAfter(['proud','stressed','grateful','motivated'],{l:'Why? Because...',c:['I learned a lot','it was a big challenge','I improved a lot','I worked hard']},'I felt {0} because {1}.')},
+  eng:{prefix:'In English, I feel confident when I',opts:['read articles','write emails','watch series','talk with my teacher','listen to music','play online games'],after:{rows:[{l:'But I want to improve my...',c:['speaking','listening','writing','vocabulary']}],frame:'But I want to improve my {0}.'}},
+  fam:{prefix:'With my family and friends, I',opts:['spent more quality time','supported each other','shared important moments','traveled together','solved a problem together','celebrated big achievements'],after:feelAfter(['grateful','proud','nervous','happy'],{l:'Why? Because...',c:['we became closer','we had great moments','it was not easy','they always support me']},'I felt {0} because {1}.')},
+  act:{prefix:'In my sport or dance, I',opts:['reached a new level','competed in a tournament or show','worked hard every week','learned from my mistakes','helped my teammates','set a personal goal'],after:feelAfter(['proud','motivated','tired','nervous'],{l:'Why? Because...',c:['I improved a lot','it was a big challenge','I worked hard','I learned from it']},'I felt {0} because {1}.')},
+  next:{prefix:'Next year, I hope to',opts:['improve my grades','get fluent in English','start high school with confidence','reach a new goal in my sport or dance','spend more time with friends and family','learn a new skill'],after:feelAfter(['motivated','nervous','ready'],{l:'Because...',c:['it will be a big change','I have clear goals','I want to grow']},'I feel {0} because {1}.')}}}
+};
+
+/* ---------- speaking questions (A2 and B1): 3 per category ---------- */
+const SQ={
+a2:{
+ mem:[{q:'Look at your number 1 memory. What did you do?',s:'I ...'},{q:'Look at your number 2 memory. Who was with you? Where were you?',s:'I was with ... We were at ...'},{q:'Look at your number 3 memory. How did you feel? Why?',s:'I felt ... because ...'}],
+ school:[{q:'What was your favorite subject this year? Why?',s:'My favorite subject was ... because ...'},{q:'What was difficult at school this year?',s:'... was difficult because ...'},{q:'What did you learn at school that you like?',s:'I learned ...'}],
+ eng:[{q:'What can you do in English now? Give two examples.',s:'I can ... and I can ...'},{q:'When do you use English outside class?',s:'I use English when I ...'},{q:'What is difficult in English for you?',s:'... is difficult for me.'}],
+ fam:[{q:'Who did you spend time with this year? What did you do?',s:'I spent time with ... We ...'},{q:'What was a fun day with your family or friends?',s:'It was fun when we ...'},{q:'Who helped you this year? How?',s:'... helped me. He or she ...'}],
+ act:[{q:'What sport, dance or other project did you do this year?',s:'I ... this year.'},{q:'What was your best moment? What happened?',s:'My best moment was when I ...'},{q:'What did you learn?',s:'I learned ...'}],
+ next:[{q:'What do you want to do next year?',s:'Next year, I want to ...'},{q:'What do you want to learn?',s:'I want to learn ...'},{q:'How do you feel about next year? Why?',s:'I feel ... because ...'}]},
+b1:{
+ mem:[{q:'Look at your number 1 memory. What happened, and why does it matter to you?'},{q:'Look at your number 2 memory. How did this moment make you feel? Why?'},{q:'Look at your number 3 memory. Would you like to live it again? Why?'}],
+ school:[{q:'What was the biggest challenge at school this year? How did you deal with it?'},{q:'What are you most proud of in your school life this year?'},{q:'How do you think next year at school will be different?'}],
+ eng:[{q:'How do you see yourself in English now, compared with the start of the year?'},{q:'When do you feel confident speaking English, and when do you feel nervous?'},{q:'What can you do to improve your English next year?'}],
+ fam:[{q:'Which moment with your family or friends was the most special this year? Why?'},{q:'How did your friendships change this year?'},{q:'What do you appreciate most about the people around you?'}],
+ act:[{q:'What did you achieve in your sport, dance or other projects this year?'},{q:'Tell me about a challenge you faced. How did you handle it?'},{q:'What goal do you want to set for next year?'}],
+ next:[{q:'What are your main goals for next year?'},{q:'What are you excited about, and what worries you a little?'},{q:'What will you do to reach your goals?'}]}
+};
+const memOpts=()=>CH.map(c=>({id:c.id,text:c.phrase,img:c.img,alt:c.alt}));
+
+/* ---------- state ---------- */
+let S,step=0,total=1,timer=null;
+const initLevel=()=>{const h=(location.hash||'').replace('#','').toLowerCase();return LV[h]?h:'a1';};
+function reset(){S={level:initLevel(),cats:[],i:0,ans:{}};}
+const L=()=>LV[S.level];
+function segs(cur,n){return '<div class="segs" aria-hidden="true">'+Array.from({length:n},(_,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('')+'</div>';}
+function frame(cls,inner,holo,cur,n){card.className='card '+cls;card.innerHTML=(holo?'<div class="holo"></div>':'')+segs(cur??0,n??total)+'<div class="body">'+inner+'</div>';}
+const fill=(f,a)=>f.replace(/\{(\d)\}/g,(_,i)=>a[+i]??'___');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- screens ---------- */
+function cluster(){
+  const pos=[[0,6,46],[44,0,34],[40,40,40],[82,26,36],[8,56,30],[84,66,24]];
+  return '<div class="circles" style="width:calc(112*var(--u));height:calc(90*var(--u))">'+CH.map((c,i)=>`<div class="c" style="left:calc(${pos[i][0]}*var(--u));top:calc(${pos[i][1]}*var(--u));width:calc(${pos[i][2]}*var(--u));height:calc(${pos[i][2]}*var(--u))"><img src="${c.img}" alt=""></div>`).join('')+'</div>';
+}
+function intro(){
+  total=3;
+  frame('dark',`<div class="col"><p class="eyebrow">My year, wrapped up</p><h1>Ready for your year?</h1><p>Look back at your year in different parts of your life. Then see your year card.</p><p class="row-l">Choose your level</p><div class="lv" id="lv">${Object.keys(LV).map(k=>`<button type="button" class="chip" data-l="${k}" aria-pressed="${k===S.level}">${LV[k].name}</button>`).join('')}</div><button class="btn" id="b">Start</button></div><div class="col r"><div class="cover"><img src="img/cover.jpg" alt="A hand holding a sparkler against a blue evening sky"></div></div>`,true,0,3);
+  document.querySelectorAll('#lv .chip').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;document.querySelectorAll('#lv .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  $('b').onclick=menu;
+}
+function menu(){
+  frame('purple',`<div class="col"><p class="eyebrow">Level ${L().name}</p><h2>Choose your categories</h2><p>Touch the parts of your year you want to talk about today. Choose at least one.</p><button class="btn" id="b">Start</button></div>
+  <div class="col r"><div class="cats" id="cats">${CATS.map((k,i)=>`<button type="button" class="cat" data-k="${k}" aria-pressed="${S.cats.includes(k)}"><i class="th"><img src="${CATIMG[k][0]}" alt=""></i><span>${TITLE[k]}</span></button>`).join('')}</div></div>`,false,1,3);
+  const upd=()=>{S.cats=CATS.filter(k=>document.querySelector(`.cat[data-k="${k}"]`).getAttribute('aria-pressed')==='true');$('b').disabled=!S.cats.length;};
+  document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');upd();});
+  upd();
+  $('b').onclick=()=>{S.i=0;S.ans={};total=S.cats.length+2;pick();};
+}
+const CATIMG={mem:['img/cat-mem.jpg','An instant photo with the word Memories, next to red berries'],school:['img/cat-school.jpg','Students listening to a teacher in a classroom'],eng:['img/cat-eng.jpg','Shelves with an American flag box and a British flag box'],fam:['img/cat-fam.jpg','Printed photos of friends, family and a dog'],act:['img/cat-act.jpg','A dancer in a black outfit, on one foot'],next:['img/cat-next.jpg','A Happy New Year card with fireworks inside a ring of pine branches']};
+function catpic(k,rot){
+  let src,alt;
+  [src,alt]=CATIMG[k];
+  return `<div class="catpic" style="transform:rotate(${rot??-1.5}deg)"><img src="${src}" alt="${alt}"></div>`;
+}
+const catSrc=k=>CATIMG[k];
+function pol(k,w,rot,cap){const [src,alt]=catSrc(k);return `<div class="pol" style="width:calc(${w}*var(--u));transform:rotate(${rot}deg)"><img src="${src}" alt="${alt}">${cap?`<span>${TITLE[k]}</span>`:''}</div>`;}
+
+/* ---------- "Your year in numbers": fun facts per category and level ---------- */
+const FACTS={
+a1:{
+ title:'Did you know?',
+ mem:{n:'3',u:'top memories',t:'Your brain remembers big feelings. Happy moments stay in your head!'},
+ school:{n:'200',u:'school days',t:'A school year in Brazil has at least 200 days. That is a lot of mornings!'},
+ eng:{n:'45',u:'hours of English',t:'You studied about 45 hours of English this year. Great job!',t2:'Students at your level usually know 500 to 1,000 words.'},
+ fam:{n:'30x',u:'more laughs',t:'People laugh about 30 times more with other people than alone.'},
+ act:{n:'10 km',u:'in one game',t:'A football player can run about 10 km in one game. Wow!'},
+ next:{n:'1st',u:'new year',t:'Islands in the Pacific, like Kiribati, see the new year first.'},
+ gen:'More than 1.5 billion people in the world speak English. You are one of them!'},
+a2:{
+ title:'Did you know?',
+ mem:{n:'3',u:'top memories',t:'Your brain remembers strong feelings better. That is why happy moments stay with you.'},
+ school:{n:'200',u:'school days',t:'A school year in Brazil has at least 200 school days. You are one of millions of students.'},
+ eng:{n:'45',u:'hours of English',t:'You studied about 45 hours of English. That is about 2,700 minutes!',t2:'Students at your level know 1,000 to 2,000 words.'},
+ fam:{n:'30x',u:'more laughs',t:'Scientists found that people laugh about 30 times more with others than alone.'},
+ act:{n:'10 km',u:'in one game',t:'A football player can run about 10 km in one game. That is a lot of running!'},
+ next:{n:'1st',u:'new year',t:'The new year starts first on islands in the Pacific, like Kiribati. Brazil celebrates many hours later.'},
+ gen:'More than 1.5 billion people speak English, and about half of all websites use it. Now you can understand more of them!'},
+b1:{
+ title:'Did you know?',
+ mem:{n:'3',u:'top memories',t:'Emotions help your brain store memories, so the moments that mattered most stay with you.'},
+ school:{n:'200',u:'school days',t:'By law, a school year in Brazil has at least 200 days and 800 hours.'},
+ eng:{n:'45',u:'hours of English',t:'With one or two classes a week, you studied 30 to 60 hours. The average is 45.',t2:'Students at your level know 2,000 to 3,000 words.'},
+ fam:{n:'30x',u:'more laughs',t:'Research shows that people laugh about 30 times more with others than alone.'},
+ act:{n:'10 km',u:'in one game',t:'Pro football players can run about 10 km in one match. Dance is great exercise too.'},
+ next:{n:'1st',u:'new year',t:'Kiribati, in the Pacific, is among the first to see the new year. In Brazil, many people wear white to celebrate it.'},
+ gen:'More than 1.5 billion people speak English, and about half of all websites use it.'}
+};
+function stats(next){
+  const n=S.cats.length,f=FACTS[S.level],N=n+2;
+  const cols=n<=2?n:(n===4?2:3);
+  const big=n<=2?20:n===3?15:n===4?12:9, tx=n<=2?6:n===3?5.2:n===4?4.6:3.9;
+  const cards=S.cats.map((k,i)=>{const d=f[k];return `<div class="stat"><div class="sn" style="font-size:calc(${big}*var(--u))">${d.n}</div><div class="su">${d.u}</div><p style="font-size:calc(${tx}*var(--u))">${d.t}</p>${d.t2?`<p class="t2" style="font-size:calc(${tx-.6}*var(--u))">${d.t2}</p>`:''}</div>`;}).join('');
+  frame('purple',`<div class="wide"><div class="stathead"><div><p class="eyebrow">Your year in numbers</p><h2>${f.title}</h2></div><button class="btn" id="b">See my year card</button></div>
+  <div class="statgrid" style="grid-template-columns:repeat(${cols},1fr);${n<=3?'flex:none;grid-auto-rows:auto;align-items:stretch':''}">${cards}</div>
+  <p class="gen">${f.gen}</p></div>`,false,N-1,N);
+  $('b').onclick=()=>{next();party();};
+}
+const curCat=()=>S.cats[S.i];
+function pick(){
+  const k=curCat(),cfg=L().c[k],n=S.cats.length+2;
+  const eyebrow=`Category ${S.i+1} of ${S.cats.length}`;
+  if(k==='mem'){
+    S.sel=[];
+    frame('purple',`<div class="col"><p class="eyebrow">${eyebrow}</p><h2>${TITLE[k]}</h2><p>${L().prompt[k]}</p><button class="btn" id="b" disabled>Continue</button></div><div class="col r"><div class="picks" id="picks">${CH.map(c=>`<button type="button" class="pk" data-id="${c.id}" aria-pressed="false" aria-label="${c.alt}"><img src="${c.img}" alt=""><span class="rk"></span></button>`).join('')}</div></div>`,false,S.i+1,n);
+    const upd=()=>{document.querySelectorAll('.pk').forEach(b=>{const i=S.sel.indexOf(b.dataset.id);b.setAttribute('aria-pressed',i>=0);b.querySelector('.rk').textContent=i+1;});$('b').disabled=S.sel.length!==3;};
+    document.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const id=b.dataset.id,i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);upd();});
+    $('b').onclick=()=>{const a={top:S.sel.slice(),main:CH.find(c=>c.id===S.sel[0]).phrase};S.ans[k]=a;L().speak?ask(0):build();};
+    return;
+  }
+  if(L().speak){S.ans[k]={};ask(0);return;}
+  S.sel=null;
+  frame('purple',`<div class="col"><p class="eyebrow">${eyebrow}</p><h2>${TITLE[k]}</h2><p>${L().prompt[k]}</p><p class="hint" style="margin:0">Touch one.</p><button class="btn" id="b" disabled>Continue</button></div><div class="col r"><div class="opts" id="ops">${cfg.opts.map(o=>`<button type="button" class="opt" aria-pressed="false">${o}</button>`).join('')}</div></div>`,false,S.i+1,n);
+  document.querySelectorAll('#ops .opt').forEach(b=>b.onclick=()=>{S.sel=b.textContent;document.querySelectorAll('#ops .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));$('b').disabled=false;});
+  $('b').onclick=()=>{S.ans[k]={main:S.sel};build();};
+}
+function ask(j){
+  const k=curCat(),n=S.cats.length+2,it=SQ[S.level][k][j],last=j===2;
+  let right;
+  if(k==='mem'){const c=CH.find(x=>x.id===S.ans[k].top[j]);right=`<div class="ring" style="width:calc(62*var(--u));height:calc(62*var(--u))"><img src="${c.img}" alt="${c.alt}"></div>`;}
+  else right=catpic(k,-1.5);
+  const dots=`<div class="qdots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<=j?'on':''}">${i+1}</i>`).join('')}</div>`;
+  frame('purple',`<div class="col"><p class="eyebrow">${TITLE[k]} · Question ${j+1} of 3</p><div class="sent">${it.q}</div>${it.s?`<p class="hint" style="margin-top:0">You can say: <b>${it.s}</b></p>`:'<p class="hint" style="margin-top:0">Give a reason or an example.</p>'}<button class="btn" id="b">${last?(S.i+1<S.cats.length?'Next category':'Finish'):'Next question'}</button></div><div class="col r">${right}${dots}</div>`,false,S.i+1,n);
+  $('b').onclick=()=>{burst(FW*.7,FH*.45,24);if(!last)ask(j+1);else{S.i++;if(S.i<S.cats.length)pick();else stats(finalSpeak);}};
+}
+function finalSpeak(){
+  const n=S.cats.length+2;
+  frame('dark',`<div class="col"><span class="lvpill">Level ${L().name}</span><h2>My year, wrapped up</h2><p>You talked about ${S.cats.length} ${S.cats.length>1?'parts':'part'} of your year!</p><p>Now say one sentence about your whole year.</p><div class="endline">See you in the new year!</div></div>
+  <div class="col"><div class="pgrid" style="grid-template-columns:repeat(${S.cats.length<3?S.cats.length:(S.cats.length===4?2:3)},auto)">${S.cats.map((k,i)=>pol(k,S.cats.length<3?46:S.cats.length===3?36:S.cats.length===4?40:33,[-3,2.5,-1.5,3,-2.5,2][i%6],true)).join('')}</div></div>`,true,n-1,n);
+}
+function build(){
+  const k=curCat(),cfg=L().c[k],a=S.ans[k],n=S.cats.length+2;
+  const toks=(cfg.prefix+' '+a.main+'.').split(' '),shuf=shuffle(toks.map((t,j)=>({t,j})));
+  let pos=0;a.s1=toks.join(' ');
+  frame('dark',`<div class="col"><p class="eyebrow">${TITLE[k]} · Build it</p><h2>Build your sentence</h2><p>Touch the words in order.</p><div id="msg"></div></div>
+  <div class="col r" style="align-items:stretch"><div class="slots" id="sl"></div><div class="pool" id="pl">${shuf.map(o=>`<button type="button" class="tile">${o.t}</button>`).join('')}</div></div>`,false,S.i+1,n);
+  document.querySelectorAll('#pl .tile').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('used'))return;
+    if(b.textContent===toks[pos]){pos++;b.classList.add('used');const sp=document.createElement('span');sp.className='tile placed';sp.textContent=b.textContent;$('sl').appendChild(sp);
+      if(pos===toks.length){burst(FW*.7,FH*.45,30);$('msg').innerHTML=`<p class="sent sent2" style="margin-top:calc(3*var(--u))">Yes! Read it out loud.</p><button class="btn" id="n">Continue</button>`;$('n').onclick=after;}}
+    else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');}
+  });
+}
+function after(){
+  const k=curCat(),cfg=L().c[k],a=S.ans[k],rows=cfg.after.rows,n=S.cats.length+2;
+  a.pick=rows.map(()=>null);
+  frame('purple',`<div class="col"><p class="eyebrow">${TITLE[k]}</p><div class="sent" style="color:var(--white)">${cap(a.s1)}</div>${rows.map((r,i)=>`<p class="row-l">${r.l}</p><div class="chips" data-r="${i}">${r.c.map(c=>`<button type="button" class="chip" aria-pressed="false">${c}</button>`).join('')}</div>`).join('')}<button class="btn" id="b" disabled>Next</button></div>
+  <div class="col r">${catpic(k,1.5)}</div>`,false,S.i+1,n);
+  document.querySelectorAll('.chips').forEach(g=>{const r=+g.dataset.r;g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{a.pick[r]=b.textContent;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('b').disabled=a.pick.some(v=>!v);});});
+  $('b').onclick=()=>{a.s2=fill(cfg.after.frame,a.pick);burst(FW*.5,FH*.4,40);S.i++;if(S.i<S.cats.length)pick();else reveal(0);};
+}
+function reveal(r){
+  const n=S.cats.length+2,keys=S.cats;
+  if(r>=keys.length)return final();
+  const k=keys[r],a=S.ans[k],dark=r%2===0;
+  let right=catpic(k,r%2?1.5:-1.5);
+  if(k==='mem'){const t=a.top.map(id=>CH.find(c=>c.id===id));right=`<div class="circles"><div class="c" style="left:0;top:0;width:calc(60*var(--u));height:calc(60*var(--u))"><img src="${t[0].img}" alt="${t[0].alt}"></div><div class="c" style="right:0;top:calc(12*var(--u));width:calc(46*var(--u));height:calc(46*var(--u))"><img src="${t[1].img}" alt="${t[1].alt}"></div><div class="c" style="left:calc(40*var(--u));bottom:0;width:calc(36*var(--u));height:calc(36*var(--u))"><img src="${t[2].img}" alt="${t[2].alt}"></div></div>`;}
+  frame(dark?'dark':'purple',`<div class="col"><p class="eyebrow">Your ${TITLE[k].toLowerCase()}</p><div class="sent">${cap(a.s1)}</div><div class="sent sent2">${a.s2}</div><p class="hint">Read it out loud!</p><button class="btn" id="b">Next</button></div><div class="col r">${right}</div>`,dark,S.cats.length+1-(keys.length-1-r)-0,n);
+  card.querySelector('.segs').outerHTML=segs(r+1,n);
+  $('b').onclick=()=>{r+1>=keys.length?stats(final):reveal(r+1);};
+}
+function final(){
+  const n=S.cats.length+2;
+  frame('dark',`<div class="col"><span class="lvpill">Level ${L().name}</span><h2>My year, wrapped up</h2><p>Read your year out loud!</p><p>Next year, I want to ...</p><div class="endline">See you in the new year!</div></div>
+  <div class="col"><ul class="sumlist" style="--sz:${S.cats.length>4?4.9:6.6}">${S.cats.map((k,i)=>`<li>${pol(k,S.cats.length>4?13:16,i%2?2.5:-2.5,false)}<div><small>${TITLE[k]}</small><b>${cap(S.ans[k].s1)}</b> ${S.ans[k].s2}</div></li>`).join('')}</ul></div>`,true,n-1,n);
+}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){const b=$('b');if(b&&!b.disabled)b.click();}});
+$('tskip').onclick=()=>{ /* teacher: fill missing answers with defaults and show the year card */
+  if(!S.cats.length)S.cats=['mem','eng','act','next'];
+  if(L().speak){total=S.cats.length+2;S.ans.mem=S.ans.mem||{};finalSpeak();party();return;}
+  S.cats.forEach(k=>{if(!S.ans[k]||!S.ans[k].s2){const cfg=L().c[k];const main=k==='mem'?CH[0].phrase:cfg.opts[0];const a=S.ans[k]||{main};a.main=a.main||main;if(k==='mem'&&!a.top)a.top=['football','beach','party'];a.s1=(cfg.prefix+' '+a.main+'.');a.s2=fill(cfg.after.frame,cfg.after.rows.map(r=>r.c[0]));S.ans[k]=a;}});
+  total=S.cats.length+2;final();party();};
+$('trest').onclick=()=>{const l=S.level;reset();S.level=l;intro();};
+reset();intro();
+</script>
+</body>
+</html>
